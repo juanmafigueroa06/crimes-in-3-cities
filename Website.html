@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css"
+        integrity="sha384-B0vP5xmATw1+K9KRQjQERJvTumQW0nPEzvF6L/Z6nronJ3oUOFUFpCjEUQouq2+l" crossorigin="anonymous" />
+    <link rel="stylesheet" href="css/main.css" />
+    <title>Crimes in 3 Cities</title>
+</head>
+
+<body id="home">
+    <nav class="navbar navbar-expand-lg bg-light navbar-light">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTudKu1JHsFFXZVfY4a4Rm7QzOngxMwjCrf1SjTaeN4GQ&amp;s"
+            width="30" height="30" style="object-fit: contain;" alt="" class="mr-2" /><a class="navbar-brand"
+            href="#home">Crimes in 3 Cities</a><button class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbar-body" aria-controls="navbar-body" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbar-body">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="#chicago">Crime Maps</a></li>
+                <li class="nav-item"><a class="nav-link" href="#crime-types">Top crimes</a></li>
+                <li class="nav-item"><a class="nav-link" href="#hourly">Time of day</a></li>
+                <li class="nav-item dropdown">
+                    <button class="btn nav-link dropdown-toggle" id="analysis-menu" type="button" data-toggle="dropdown"
+                        aria-expanded="false" aria-haspopup="true">More analysis</button>
+                    <div class="dropdown-menu dropdown-menu-right" aria-labelledby="analysis-menu">
+                        <a class="dropdown-item" href="#income-heading">Neighborhood income</a>
+                        <a class="dropdown-item" href="#connections-heading">Finding connections</a>
+                        <a class="dropdown-item" href="#rates-heading">Crime per 1,000 residents</a>
+                        <a class="dropdown-item" href="#arrest-heading">Chicago arrest rates</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    <header class="position-relative">
+        <img src="https://cloudfront-us-east-1.images.arcpublishing.com/opb/BU4QPAL25RGCBM554E4WOE3BPI.jpg"
+            class="d-block w-100" style="height: calc(100vh - 56px); height: calc(100dvh - 56px); object-fit: cover;"
+            alt="" />
+        <div class="position-absolute w-100 h-100 d-flex align-items-center justify-content-center text-center text-white px-3"
+            style="top: 0; left: 0; background: rgba(5, 16, 32, 0.52);">
+            <h1 class="mb-0 font-weight-bold"
+                style="font-size: clamp(2rem, 7vw, 6rem); letter-spacing: -0.035em; text-shadow: 0 2px 12px rgba(0,0,0,.5);">
+                Crimes in 3 Cities:
+                <span class="d-block mt-3 font-weight-normal"
+                    style="font-size: clamp(1.15rem, 3.2vw, 2.75rem); letter-spacing: normal;">Chicago, LA, and Oakland
+                    (2023)</span>
+            </h1>
+        </div>
+    </header>
+    <div class="container" id="bsr-wrapper">
+        <section class="mx-auto my-4 my-md-5" style="max-width: 50rem; line-height: 1.7;">
+            <h2 id="about" class="mb-3">About our project</h2>
+            <p>We used open crime data from Chicago, Los Angeles, and Oakland to compare reported crimes in 2023.
+                Oakland’s high crime rate led us to compare it with two larger cities. We looked at which crimes were
+                most common, where and when they occurred, and how reported crime counts varied with neighborhood
+                income.</p>
+            <p>To account for differences in population, we compared reports per 1,000 residents. <strong>Oakland had
+                    the highest rate of the three cities</strong>, with about 175 reported crimes per 1,000 residents,
+                compared with about 100 in Chicago and 61 in Los Angeles.</p>
+            <p>All three cities had their quietest hour between 4 and 6 a.m., but their busiest hours differed. Chicago
+                peaked at midnight, Los Angeles at noon, and Oakland at 7 p.m.</p>
+            <p class="mb-0">We also compared income and reported crime counts. In both cities we studied, areas with
+                similar income measures sometimes had very different numbers of reported crimes.</p>
+        </section>
+        <div class="jumbotron mt-4 mb-4">
+            <h2 id="fact" class="h3 font-weight-bold mb-3">Did you know?</h2>
+            <div class="row align-items-center">
+                <div class="col-md-auto">
+                    <strong class="display-3 font-weight-bold">29,198</strong>
+                </div>
+                <div class="col-md">
+                    <p class="lead mb-0">motor vehicle thefts were reported in Chicago in 2023.
+                        That averages out to one every 18 minutes.</p>
+                </div>
+            </div>
+            <p class="text-right mt-3 mb-0">
+                &mdash; <a href="https://home.chicagopolice.org/wp-content/uploads/2023-Annual-Report.pdf#page=113"
+                    target="_blank" rel="noopener">Chicago Police Department, 2023 Annual Report</a>
+            </p>
+        </div>
+    </div>
+    <section class="container-fluid px-lg-4" aria-label="2023 crime maps">
+        <p class="container text-muted">Each map shows the five most common crime types in our sample of up to 10,000
+            records per city. Each dot represents a reported incident. Overlapping dots can hide other reports, and the
+            colors mean different things on each map.</p>
+        <div class="row">
+            <div class="col-12 mb-4 pb-2">
+                <h2 id="chicago" class="h4 text-center mb-3">Chicago</h2>
+                <iframe src="./chicagomap.html" title="Chicago crime map, 2023" class="d-block w-100 border-0"
+                    height="700"></iframe>
+                <div class="container mt-3">
+                    <h3 class="h5 mb-2">Chicago &mdash; Insights</h3>
+                    <ul class="mb-0 pl-4">
+                        <li>Reports form a broad band along Lake Michigan, stretching from the northern edge of Chicago
+                            to the South Side.</li>
+                        <li>Theft (purple) and motor vehicle theft (orange) appear together in many parts of the city,
+                            including areas well west of the lakefront.</li>
+                        <li>The northwest edge near Park Ridge has more widely spaced dots than the dense area around
+                            downtown.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-12 mb-4 pb-2">
+                <h2 id="los-angeles" class="h4 text-center mb-3">Los Angeles</h2>
+                <iframe src="./lamap.html" title="Los Angeles crime map, 2023" class="d-block w-100 border-0"
+                    height="700"></iframe>
+                <div class="container mt-3">
+                    <h3 class="h5 mb-2">Los Angeles &mdash; Insights</h3>
+                    <ul class="mb-0 pl-4">
+                        <li>Central Los Angeles has a dense cluster of reports, with many orange dots representing
+                            battery or simple assault.</li>
+                        <li>A second large cluster appears in the San Fernando Valley. Burglary and identity theft
+                            reports are spread across the valley.</li>
+                        <li>South of the main cluster, the reports narrow into a thin strip that continues toward the
+                            harbor.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-12 mb-0">
+                <h2 id="oakland" class="h4 text-center mb-3">Oakland</h2>
+                <iframe src="./oaklandmap.html" title="Oakland crime map, 2023" class="d-block w-100 border-0"
+                    height="700"></iframe>
+                <div class="container mt-3">
+                    <h3 class="h5 mb-2">Oakland &mdash; Insights</h3>
+                    <ul class="mb-0 pl-4">
+                        <li>Reports form a diagonal band from near Emeryville through downtown Oakland and southeast
+                            toward San Leandro.</li>
+                        <li>Stolen vehicle reports (blue) appear throughout that band and extend farther into the hills,
+                            where the dots are more scattered.</li>
+                        <li>Felony assault reports (purple) form a noticeable cluster in southeast Oakland, while petty
+                            theft reports (green) are especially visible around downtown.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="container">
+        <h2 id="crime-types" class="mt-4 mb-3">Most reported crime by city in 2023 (citywide totals)</h2>
+        <div class="accordion" id="accordion17278479">
+            <div class="card">
+                <div class="card-header" id="header-0">
+                    <h2 class="mb-0">
+                        <button class="btn btn-link w-100 h-100 text-left" type="button" data-toggle="collapse"
+                            data-target="#panel82219320" aria-expanded="false" aria-controls="panel82219320">
+                            Chicago &mdash; Theft
+                        </button>
+                    </h2>
+                </div>
+                <div id="panel82219320" class="collapse" aria-labelledby="header-0" data-parent="#accordion17278479">
+                    <div class="card-body">Chicago tracks theft separately from stolen vehicles. Busy shopping districts
+                        bring many people and stores together, which may help explain why retail theft reports cluster
+                        there.</div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header" id="header-1">
+                    <h2 class="mb-0">
+                        <button class="btn btn-link w-100 h-100 text-left" type="button" data-toggle="collapse"
+                            data-target="#panel4565877" aria-expanded="false" aria-controls="panel4565877">
+                            Los Angeles &mdash; Larceny-theft
+                        </button>
+                    </h2>
+                </div>
+                <div id="panel4565877" class="collapse" aria-labelledby="header-1" data-parent="#accordion17278479">
+                    <div class="card-body">Larceny-theft includes shoplifting and other thefts of personal property.
+                        Shopping centers draw visitors from across the city, which may help explain why some areas
+                        outside Downtown also had frequent reports.</div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header" id="header-2">
+                    <h2 class="mb-0">
+                        <button class="btn btn-link w-100 h-100 text-left" type="button" data-toggle="collapse"
+                            data-target="#panel71798744" aria-expanded="false" aria-controls="panel71798744">
+                            Oakland &mdash; Burglary
+                        </button>
+                    </h2>
+                </div>
+                <div id="panel71798744" class="collapse" aria-labelledby="header-2" data-parent="#accordion17278479">
+                    <div class="card-body">Oakland counts breaking into a car as burglary and stealing the car itself as
+                        motor vehicle theft. Near the airport, travelers sometimes leave luggage in parked cars, which
+                        may help explain the break-ins reported there.</div>
+                </div>
+            </div>
+        </div>
+        <div class="my-4"></div>
+    </div>
+    <section class="container-fluid px-lg-4 mb-4">
+        <h2 id="hourly" class="h4 text-center mb-3">Percentage of reported crimes by hour of day</h2>
+        <p class="container lead mb-4">
+            We compared the percentage of each city’s reported crimes that occurred during each hour. The “cold hours”
+            came early in all three cities. Oakland reached its low around 4 a.m. (1.5%), Los Angeles around 5 a.m.
+            (1.8%), and Chicago around 6 a.m. (1.8%). All three lines rose through the morning and jumped at noon, but
+            their “hot hours” differed. Chicago had its largest share at midnight (about 7.0%), then dropped to 3.4% by
+            1 a.m. Los Angeles peaked at noon (6.5%) and had a second, smaller peak at 6 p.m. Oakland stood out in the
+            evening. Its share climbed from about 4.7% at 4 p.m. to 7.2% at 7 p.m., then fell to about 2.7% by 11 p.m.
+        </p>
+        <iframe src="./lines.html" title="Hourly crime reports in Chicago, Los Angeles, and Oakland in 2023"
+            class="d-block w-100 border-0" height="700"></iframe>
+    </section>
+    <section class="container-fluid px-lg-4 my-5" aria-labelledby="income-heading">
+        <h2 id="income-heading" class="text-center mb-3">Neighborhood income and reported crime</h2>
+        <p class="container text-center mb-4">Each dot represents one Chicago community area or one Los Angeles police
+            area. The vertical axis shows the number of reported crimes. The horizontal axis shows the percentage of
+            low-income households in Chicago and median income in Los Angeles.</p>
+        <div class="row align-items-center mb-4">
+            <div class="col-lg-4">
+                <h3 class="h4">Chicago &mdash; Insights</h3>
+                <ul class="pl-4">
+                    <li class="mb-2">The highest count was about 12,700 reports in a community area where roughly 25% of
+                        households were low-income.</li>
+                    <li class="mb-2">Even among areas where fewer than 10% of households were low-income, counts ranged
+                        from a few hundred to over 11,000.</li>
+                    <li>The three areas above 40% all recorded fewer than 3,000 reports. We did not see a steady rise in
+                        crime counts as the share of low-income households increased.</li>
+                </ul>
+            </div>
+            <div class="col-lg-8">
+                <iframe src="./scatterchicago.html"
+                    title="Chicago neighborhood income and reported crime counts in 2023" class="d-block w-100 border-0"
+                    height="600"></iframe>
+            </div>
+        </div>
+        <div class="row align-items-center">
+            <div class="col-lg-8 order-2 order-lg-1">
+                <iframe src="./scatterla.html" title="Los Angeles neighborhood income and reported crime counts in 2023"
+                    class="d-block w-100 border-0" height="600"></iframe>
+            </div>
+            <div class="col-lg-4 order-1 order-lg-2">
+                <h3 class="h4">Los Angeles &mdash; Insights</h3>
+                <ul class="pl-4">
+                    <li class="mb-2">Central had the most reports, about 17,000. Hollenbeck had roughly half as many,
+                        even though both areas had median incomes near $66,000.</li>
+                    <li class="mb-2">Foothill had the fewest reports, about 7,200, with a median income near $74,000.
+                    </li>
+                    <li>Pacific and 77th Street both recorded about 14,000 reports, even though Pacific’s median income
+                        was roughly twice that of 77th Street.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    <section class="container-fluid px-lg-4 my-5" aria-labelledby="connections-heading">
+        <h2 id="connections-heading" class="text-center mb-4">Finding Connections</h2>
+        <div class="row">
+            <div class="col-12 col-lg-6 mb-4">
+                <h3 class="h4 text-center mb-3">Chicago</h3>
+                <iframe src="./chicagoconnections.html" title="Chicago connections, 2023" class="d-block w-100 border-0"
+                    height="600"></iframe>
+                <h4 class="h5 mt-3">Chicago &mdash; Insights</h4>
+                <p class="mb-0">Of the five crime types shown in Chicago, theft was the most common, followed by
+                    battery. The widest band from theft leads to the afternoon, meaning more thefts occurred between
+                    noon and 6 p.m. than during any other six-hour period. Across all four time periods, most incidents
+                    had no arrest recorded.</p>
+            </div>
+            <div class="col-12 col-lg-6 mb-4">
+                <h3 class="h4 text-center mb-3">Los Angeles</h3>
+                <iframe src="./laconnections.html" title="Los Angeles connections, 2023" class="d-block w-100 border-0"
+                    height="600"></iframe>
+                <h4 class="h5 mt-3">Los Angeles &mdash; Insights</h4>
+                <p class="mb-0">Of the five crime types shown in Los Angeles, vehicle theft was the most common. The
+                    largest share of vehicle thefts occurred in the evening, between 6 p.m. and midnight. Across all
+                    five crime types, the evening and afternoon totals were nearly equal, while the fewest incidents
+                    occurred between midnight and 6 a.m. Among records with a victim sex listed as male or female,
+                    slightly more listed male than female.</p>
+            </div>
+        </div>
+    </section>
+    <section class="container my-5" aria-labelledby="rates-heading">
+        <h2 id="rates-heading" class="text-center mb-3">Reported crimes per 1,000 residents</h2>
+        <iframe src="./barchart.html" class="d-block w-100 border-0" height="560"
+            title="Reported crimes per 1,000 residents in Chicago, Los Angeles, and Oakland in 2023"></iframe>
+        <h3 class="h5 mt-3">Insights</h3>
+        <p>When we adjusted for population, Oakland had the highest rate of the three cities, with about 175 reported
+            crimes per 1,000 residents in 2023. Chicago came in second with about 100, and Los Angeles had the lowest
+            rate at 61. The gap between Oakland and Chicago was almost twice as large as the gap between Chicago and Los
+            Angeles.</p>
+    </section>
+    <section class="container my-5" aria-labelledby="arrest-heading">
+        <h2 id="arrest-heading" class="text-center mb-3">Arrest rates by crime type in Chicago</h2>
+        <iframe src="./arrest.html" class="d-block w-100 border-0" height="600"
+            title="Percentage of reported incidents with an arrest by crime type in Chicago, 2023"></iframe>
+        <h3 class="h5 mt-3">Insights</h3>
+        <p>In our 2023 Chicago data, about 58% of reported weapons violations had an arrest recorded. That was the only
+            category above 50%. Battery and Other Offense came next at about 16% each. Motor vehicle theft had the
+            lowest arrest rate of the ten categories, at just under 3%, compared with about 5% for theft.</p>
+    </section>
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"
+        integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo"
+        crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"
+        integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6"
+        crossorigin="anonymous"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
