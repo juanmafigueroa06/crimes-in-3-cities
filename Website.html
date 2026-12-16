@@ -298,6 +298,14 @@
         integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6"
         crossorigin="anonymous"></script>
     <script src="js/main.js"></script>
+    <section class="container my-5 border-top pt-4" aria-labelledby="works-cited">
+        <h2 id="works-cited" class="h4 mb-3">Works Cited</h2>
+        <ul class="list-unstyled">
+            <li class="mb-2">City of Chicago. <a href="https://data.cityofchicago.org/resource/ijzp-q8t2.csv?$select=date,primary_type,arrest,latitude,longitude&amp;$where=year=2023&amp;$limit=300000" target="_blank" rel="noopener">Chicago crime records, 2023 (CSV)</a>.</li>
+            <li class="mb-2">City of Los Angeles. <a href="https://data.lacity.org/resource/2nrs-mtv8.csv?$select=time_occ,area_name,crm_cd_desc,vict_sex,lat,lon&amp;$where=date_extract_y(date_occ)=2023&amp;$limit=300000" target="_blank" rel="noopener">Los Angeles crime records, 2023 (CSV)</a>.</li>
+            <li>City of Oakland. <a href="https://data.oaklandca.gov/resource/ppgh-7dqv.json?$select=crimetype,datetime,location&amp;$where=date_extract_y(datetime)=2023&amp;$limit=100000" target="_blank" rel="noopener">Oakland crime records, 2023 (JSON)</a>.</li>
+        </ul>
+    </section>
 </body>
 
 </html>
